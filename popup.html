@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 380px; }
+  .grafico { display: flex; gap: 14px; align-items: center; }
+  canvas { flex: none; }
+  .total { font-size: 22px; font-weight: 700; }
+  .sitio { display: grid; grid-template-columns: 12px 1fr auto; gap: 6px; align-items: center; padding: 4px 0; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; }
+  .barra { grid-column: 2 / 4; height: 4px; background: #2b2e3a; border-radius: 2px; overflow: hidden; }
+  .barra i { display: block; height: 100%; }
+  .nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; text-align: center; }
+  .stats b { display: block; font-size: 15px; }
+  #lista { max-height: 260px; overflow: auto; }
+  .lim { width: 70px !important; }
+</style>
+</head>
+<body>
+  <header><h1>⏱ Tiempo en la Web</h1></header>
+  <nav class="tabs" id="tabs">
+    <button data-p="hoy" class="on">Hoy</button><button data-p="semana">7 días</button><button data-p="mes">30 días</button><button data-p="siempre">Siempre</button><button data-p="ajustes">⚙ Ajustes</button>
+  </nav>
+  <main id="main">
+    <div id="vista">
+      <div class="card grafico">
+        <canvas id="dona" width="140" height="140"></canvas>
+        <div><div class="muted small" id="periodo">Hoy</div><div class="total" id="total">0m</div><div class="muted small" id="sub"></div></div>
+      </div>
+      <div class="card stats"><div><b id="prom">—</b><span class="muted small">promedio por día</span></div><div><b id="sitios">0</b><span class="muted small">sitios</span></div><div><b id="dias">0</b><span class="muted small">días con datos</span></div></div>
+      <div class="card" id="lista"></div>
+      <div class="row"><button id="img">📷 Guardar imagen</button><button id="csv">⬇ Exportar CSV</button></div>
+    </div>
+    <div id="ajustes" hidden>
+      <div class="card">
+        <div class="row"><div>Mostrar el tiempo en el ícono<div class="muted small">El tiempo de hoy en el sitio que estás mirando</div></div><label class="switch"><input type="checkbox" id="badge"><span></span></label></div>
+        <div class="row" style="margin-top:10px"><div>Dejar de contar si no toco nada por<div class="muted small">en segundos</div></div><input type="number" id="idle" min="15" max="3600" style="width:80px"></div>
+      </div>
+      <h2>Límites diarios</h2>
+      <div class="card">
+        <div class="muted small" style="margin-bottom:6px">Te aviso cuando pasás cierta cantidad de minutos en un sitio.</div>
+        <div id="limites"></div>
+        <div class="row" style="margin-top:6px"><input type="text" id="limDom" placeholder="ej: instagram.com"><input type="number" id="limMin" class="lim" placeholder="min"><button id="limAdd">Agregar</button></div>
+      </div>
+      <h2>Copia de seguridad</h2>
+      <div class="card row"><button id="backup">Descargar copia</button><button id="restaurar">Restaurar copia</button><input type="file" id="file" accept=".json" hidden></div>
+      <div class="card row"><span class="muted small">Borrar todos los datos guardados</span><button id="borrar" style="color:var(--bad)">Borrar todo</button></div>
+    </div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
